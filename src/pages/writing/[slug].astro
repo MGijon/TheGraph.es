@@ -23,6 +23,7 @@ const { Content } = await render(post);
   date={post.data.date}
   tags={post.data.tags}
   tagBase="/writing"
+  image={post.data.image}
 >
   <ExternalLinks slot="meta" links={[{ href: post.data.codeUrl, label: 'Code' }]} />
   {post.data.series && <SeriesNav seriesId={post.data.series.id} currentId={post.id} />}

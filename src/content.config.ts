@@ -36,6 +36,9 @@ const writing = defineCollection({
     series: reference('series').optional(),
     seriesOrder: z.number().int().positive().optional(),
     codeUrl,
+    // Path under /public, e.g. "/images/<slug>/preview.png". Used as the social preview image
+    // (1200×630 works best for LinkedIn, X and Reddit cards).
+    image: z.string().optional(),
     related,
     draft: z.boolean().default(false),
   }),

@@ -1,10 +1,11 @@
 ---
-title: 'Automate end to end MLflow with Kestra and MLflow'
+title: 'Automate end to end ML Flow with Kestra and MLflow'
 date: '2024-11-09'
 kind: workshop
 event: 'PyDay BCN 2024'
 location: 'Barcelona, Spain'
 eventUrl: 'https://pybcn.org/talks/pyday_bcn_2024/automate-end-to-end-mlflow-with-kestra-and-mlflow/'
+codeUrl: 'https://github.com/MGijon/PyDay_2024_BCN'
 image: '/images/automate-end-to-end-mlflow-with-kestra/pyday-bcn-2024-workshop.webp'
 tags:
   - MLOps

@@ -1,5 +1,5 @@
 ---
-title: 'Automate end to end ML Flow with Kestra and MLflow'
+title: 'Automate end to end ML flow with Kestra and MLflow'
 date: '2024-11-09'
 kind: workshop
 event: 'PyDay BCN 2024'

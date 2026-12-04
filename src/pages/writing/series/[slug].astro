@@ -5,7 +5,12 @@ import { getSeriesPosts } from '../../../lib/series';
 
 export async function getStaticPaths() {
   const allSeries = await getCollection('series');
-  return allSeries.map((series) => ({
+  // A series whose posts are all drafts (or that has none yet) gets no page.
+  const published = [];
+  for (const series of allSeries) {
+    if ((await getSeriesPosts(series.id)).length > 0) published.push(series);
+  }
+  return published.map((series) => ({
     params: { slug: series.id },
     props: { series },
   }));

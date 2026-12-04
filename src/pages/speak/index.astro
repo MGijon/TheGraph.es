@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getSpeakEntries, kindLabel } from '../../lib/speak';
+import ExternalLinks from '../../components/ExternalLinks.astro';
 import TagFilter from '../../components/TagFilter.astro';
 import { collectTags, tagData } from '../../lib/tags';
 
@@ -27,10 +28,14 @@ const sections = [
         {section.items.length === 0 && <p class="mt-4 text-sm text-ink/60">{section.empty}</p>}
         <ul class="mt-4 divide-y divide-ink/10">
           {section.items.map((entry) => (
-            <li class="py-6" data-filter-item data-tags={tagData(entry.data.tags)}>
-              <a href={`/speak/${entry.id}`} class="group block">
+            <li class="group relative py-6" data-filter-item data-tags={tagData(entry.data.tags)}>
+              <div>
                 <div class="flex flex-col gap-1">
-                  <h3 class="text-lg font-semibold group-hover:text-accent">{entry.data.title}</h3>
+                  <h3 class="text-lg font-semibold group-hover:text-accent">
+                    <a href={`/speak/${entry.id}`} class="after:absolute after:inset-0">
+                      {entry.data.title}
+                    </a>
+                  </h3>
                   <p class="text-sm text-ink/50">
                     <time datetime={entry.data.date.toISOString()}>
                       {entry.data.date.toLocaleDateString('en-US', {
@@ -52,7 +57,18 @@ const sections = [
                     ))}
                   </ul>
                 )}
-              </a>
+              </div>
+              <div class="relative z-10 w-fit">
+                <ExternalLinks
+                  class="mt-4"
+                  links={[
+                    { href: entry.data.eventUrl, label: 'Event' },
+                    { href: entry.data.slidesUrl, label: 'Slides' },
+                    { href: entry.data.videoUrl, label: 'Video' },
+                    { href: entry.data.codeUrl, label: 'Code' },
+                  ]}
+                />
+              </div>
             </li>
           ))}
         </ul>

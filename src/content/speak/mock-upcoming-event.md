@@ -9,7 +9,7 @@ eventUrl: 'https://example.com'
 tags:
   - Example
 description: 'Placeholder entry to preview the upcoming events sections. Not a real event.'
-draft: false
+draft: true
 ---
 
 This is a mock entry used to preview how upcoming events look on the site.

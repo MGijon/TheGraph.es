@@ -61,6 +61,8 @@ const speak = defineCollection({
     tags: z.array(z.string()).default([]),
     description: z.string(),
     related,
+    // Set to false to list the entry on /speak but keep it out of the homepage.
+    showOnHome: z.boolean().default(true),
     draft: z.boolean().default(false),
   }),
 });

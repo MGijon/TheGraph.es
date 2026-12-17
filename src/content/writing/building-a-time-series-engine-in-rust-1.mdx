@@ -62,6 +62,16 @@ fn main() {
 }
 ```
 
+Running it with TemporalSeries 0.2.0 prints:
+
+```text
+momentum: [NaN, NaN, NaN, 0.00776711057583146, 0.005373822859963129, 0.013866541998523255]
+volatility: 0.0154
+mean price per symbol: {"MSFT": 305.5, "AAPL": 152.16666666666666}
+```
+
+The first three momentum values are `NaN` because the first return has no previous price and the 3-day window isn't full yet. The order of the symbols can change between runs, since `panel.mean()` returns a `HashMap`.
+
 More examples (rolling statistics, panels, CSV and Parquet I/O, statistical tests) are in the repository's [`examples/`](https://github.com/MGijon/TemporalSeries/tree/main/examples) folder.
 
 ## Some initial architecture decisions

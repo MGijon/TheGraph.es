@@ -12,6 +12,7 @@ eventUrl: 'https://example.com/event'
 tags:
   - Data Engineering
 description: 'One or two sentences about what the session covers.'
+# showOnHome: false # list it on /speak only, not on the homepage
 draft: true
 ---
 
